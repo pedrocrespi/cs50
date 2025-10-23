@@ -1,0 +1,30 @@
+sort1 uses: Bubble sort
+
+How do you know?: On a sorted list it finishes much faster than on random/reversed lists, showing the early-exit behavior (no swaps) typical of bubble sort. On random10000 it was also slower (real ≈ 0.178s) than the others, which is consistent with an O(n^2) algorithm.
+
+sort2 uses: Merge sort
+
+How do you know?: It’s consistently the fastest and scales better: on random10000 it was clearly the quickest (real ≈ 0.065s) and its time stays similar across input orderings (sorted/random/reversed), which matches Merge sort’s O(n log n) behavior.
+
+sort3 uses: Selection sort
+
+How do you know?: It takes about the same time on sorted and random inputs (no best-case shortcut), which is characteristic of selection sort (≈ n^2/2 comparisons regardless of order). On random10000 it was slower than sort2 and in the same O(n^2) ballpark (real ≈ 0.118s).
+
+
+// notes
+
+
+sort1 random time
+real    0m0,178s
+user    0m0,145s
+sys     0m0,033s
+
+sort2 random time
+real    0m0,065s
+user    0m0,006s
+sys     0m0,040s
+
+sort3 random time
+real    0m0,118s
+user    0m0,073s
+sys     0m0,036s

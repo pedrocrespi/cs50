@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Check-in de 60 segundos</h1>
+  <p class="muted">Se você está vendo esta frase, o template carregou.</p>
+
+  <form method="post" class="stack" action="/checkin">
+    <label>Humor: <strong id="moodVal">3</strong>/5
+      <input type="range" name="mood" min="1" max="5" value="3"
+             oninput="moodVal.textContent=this.value" />
+    </label>
+
+    <label>Energia: <strong id="energyVal">3</strong>/5
+      <input type="range" name="energy" min="1" max="5" value="3"
+             oninput="energyVal.textContent=this.value" />
+    </label>
+
+    <label>Como foi seu dia?
+      <textarea name="note" rows="4" placeholder="Escreva uma frase curta"></textarea>
+    </label>
+
+    <label>Tags (opcional)
+      <input name="tags" placeholder="ex.: corrida, estudo" />
+    </label>
+
+    <button class="btn" type="submit">Salvar check-in</button>
+  </form>
+</section>
+{% endblock %}

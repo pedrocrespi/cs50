@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+{% block title %}Apology{% endblock %}
+{% block main %}
+<div class="alert alert-warning" role="alert">
+{% if top %}<strong>{{ top }}</strong>{% endif %}
+{% if bottom %} – {{ bottom }}{% endif %}
+</div>
+<a class="btn btn-outline-secondary" href="/">Go back</a>
+{% endblock %}

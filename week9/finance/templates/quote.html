@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block title %}Quote{% endblock %}
+{% block main %}
+<h1 class="h3 mb-4">Get a Quote</h1>
+<form action="/quote" method="post" class="row g-3">
+<div class="col-md-8">
+<label class="form-label" for="symbol">Symbol</label>
+<input class="form-control" id="symbol" name="symbol" placeholder="AAPL" required>
+</div>
+<div class="col-md-4 d-flex align-items-end">
+<button class="btn btn-secondary w-100" type="submit">Look up</button>
+</div>
+</form>
+{% endblock %}

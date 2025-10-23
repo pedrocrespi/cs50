@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Frases de sobrevivência (PT-EN)</h1>
+
+  <form class="row gap" method="get">
+    <label>Situação
+      <select name="sit" onchange="this.form.submit()">
+        <option value="">Selecione…</option>
+        {% for s in situations %}
+          <option value="{{ s['situation'] }}" {% if current_sit==s['situation'] %}selected{% endif %}>
+            {{ s['situation']|capitalize }}
+          </option>
+        {% endfor %}
+      </select>
+    </label>
+    {% if current_sit %}
+      <a class="btn-sec" href="/phrases">Limpar</a>
+    {% endif %}
+  </form>
+
+  {% if phrases is not none %}
+    {% if phrases %}
+      <ul class="list">
+        {% for p in phrases %}
+        <li class="row space-between">
+          <div>
+            <p><strong>EN:</strong> {{ p['en'] }}</p>
+            <p class="muted"><strong>PT:</strong> {{ p['pt'] }}</p>
+          </div>
+            <button class="btn" onclick='speak({{ p["en"] | tojson }})'>▶︎ Ouvir</button>
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Nenhuma frase para esta situação.</p>
+    {% endif %}
+  {% else %}
+    <p class="muted">Escolha uma situação para ver as frases.</p>
+  {% endif %}
+</section>
+
+<script>
+  function speak(text) {
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch(e) { alert('TTS não suportado.'); }
+  }
+</script>
+{% endblock %}

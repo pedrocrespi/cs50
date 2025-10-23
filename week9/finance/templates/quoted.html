@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block title %}Quote Result{% endblock %}
+{% block main %}
+<h1 class="h3 mb-4">Quote</h1>
+
+{% if quote %}
+<div class="card">
+<div class="card-body">
+<h5 class="card-title mb-3">{{ quote.name }} ({{ quote.symbol }})</h5>
+<p class="card-text mb-1"><strong>Price:</strong> {{ quote.price | usd }}</p>
+<a href="/buy" class="btn btn-primary mt-3">Buy this stock</a>
+</div>
+</div>
+{% else %}
+<p class="text-muted">No data.</p>
+{% endif %}
+{% endblock %}

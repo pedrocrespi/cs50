@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block title %}Buy{% endblock %}
+{% block main %}
+<h1 class="h3 mb-4">Buy Shares</h1>
+<form action="/buy" method="post" class="row g-3">
+<div class="col-md-6">
+<label class="form-label" for="symbol">Symbol</label>
+<input class="form-control" id="symbol" name="symbol" placeholder="AAPL" required>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="shares">Shares</label>
+<input class="form-control" id="shares" name="shares" type="number" min="1" step="1" required>
+</div>
+<div class="col-12">
+<button class="btn btn-primary" type="submit">Buy</button>
+</div>
+</form>
+{% endblock %}

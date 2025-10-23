@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block title %}Register{% endblock %}
+{% block main %}
+<h1 class="h3 mb-4">Register</h1>
+<form action="/register" method="post" class="row g-3">
+<div class="col-12">
+<label class="form-label" for="username">Username</label>
+<input class="form-control" id="username" name="username" required>
+</div>
+<div class="col-12">
+<label class="form-label" for="password">Password</label>
+<input class="form-control" id="password" name="password" type="password" required>
+</div>
+<div class="col-12">
+<label class="form-label" for="confirmation">Confirm Password</label>
+<input class="form-control" id="confirmation" name="confirmation" type="password" required>
+</div>
+<div class="col-12">
+<button class="btn btn-success" type="submit">Create account</button>
+</div>
+</form>
+{% endblock %}

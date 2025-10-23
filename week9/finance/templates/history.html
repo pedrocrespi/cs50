@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block title %}History{% endblock %}
+{% block main %}
+<h1 class="h3 mb-4">Transaction History</h1>
+<div class="table-responsive">
+<table class="table table-striped align-middle">
+<thead>
+<tr>
+<th>Date/Time</th>
+<th>Symbol</th>
+<th class="text-end">Shares</th>
+<th class="text-end">Price</th>
+<th class="text-end">Total</th>
+</tr>
+</thead>
+<tbody>
+{% for t in transactions %}
+<tr>
+<td>{{ t.timestamp }}</td>
+<td><strong>{{ t.symbol }}</strong></td>
+<td class="text-end">{{ t.shares }}</td>
+<td class="text-end">{{ t.price | usd }}</td>
+<td class="text-end">{{ (t.shares * t.price) | usd }}</td>
+</tr>
+{% else %}
+<tr>
+<td colspan="5" class="text-center text-muted">No transactions yet.</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

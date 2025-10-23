@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card narrow center">
+  {% if invalid %}
+    <h1>Link inválido</h1>
+    <p class="muted">Este link não existe ou foi revogado.</p>
+  {% elif expired %}
+    <h1>Link expirado</h1>
+    <p class="muted">Peça um novo link para a pessoa que compartilhou.</p>
+  {% elif empty %}
+    <h1>Nenhum check-in ainda</h1>
+    <p class="muted">Sem atualizações no momento.</p>
+  {% else %}
+    <h1>Estou bem 💙</h1>
+    <p>Último check-in:</p>
+    <p><strong>Humor:</strong> {{ summary.mood }}/5</p>
+    <p><strong>Energia:</strong> {{ summary.energy }}/5</p>
+    <p class="muted">Feito em {{ summary.created_at }}.</p>
+  {% endif %}
+</section>
+{% endblock %}

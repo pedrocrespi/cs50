@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PONTES</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <header class="topbar">
+    <div class="container row space-between">
+      <a class="brand" href="/dashboard">PONTES</a>
+      <nav class="row gap">
+        {% if session.get('user_id') %}
+        <a href="/checkin">Novo check-in</a>
+        <a href="/phrases">Frases PT-EN</a>
+        <a class="muted">Olá, {{ session.get('username') }}</a>
+        <a class="btn-out" href="/logout">Sair</a>
+        {% else %}
+        <a href="/login">Entrar</a>
+        <a href="/register">Criar conta</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for msg in messages %}
+            <p>{{ msg }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>Feito com carinho para pessoas vivendo fora — PONTES.</small>
+    </div>
+  </footer>
+</body>
+</html>

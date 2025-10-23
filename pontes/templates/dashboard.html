@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="grid2">
+  <div class="card">
+    <h2>Seus últimos check-ins</h2>
+    {% if entries %}
+      <ul class="list">
+        {% for e in entries %}
+        <li class="row gap">
+          <img class="thumb" alt="Mandala {{ e.id }}" src="/mandala/{{ e.id }}.svg">
+          <div class="stack">
+            <a class="title" href="/entry/{{ e.id }}">Dia {{ e.created_at }}</a>
+            <span class="muted">Humor {{ e.mood }}/5 • Energia {{ e.energy }}/5</span>
+            {% if e.note %}<p class="ellipsis">{{ e.note }}</p>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Sem entradas ainda. Faça seu <a href="/checkin">primeiro check-in</a> 💙</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Seu humor e energia</h2>
+    <canvas id="moodEnergy"></canvas>
+    <script>
+      const labels = {{ labels|tojson }};
+      const dataMood = {{ series_mood|tojson }};
+      const dataEnergy = {{ series_energy|tojson }};
+      const ctx = document.getElementById('moodEnergy').getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Humor', data: dataMood, tension: 0.3 },
+            { label: 'Energia', data: dataEnergy, tension: 0.3 }
+          ]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: { min: 0, max: 5, ticks: { stepSize: 1 } }
+          }
+        }
+      });
+    </script>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Compartilhar “Estou bem”</h2>
+  {% if share_url %}
+    <p>Link ativo até: <strong>{{ expires_at }}</strong></p>
+    <div class="row gap">
+      <input class="mono" readonly value="{{ share_url }}" onclick="this.select()">
+      <button class="btn" onclick="navigator.clipboard.writeText('{{ share_url }}')">Copiar</button>
+    </div>
+  {% else %}
+    <p>Crie um link seguro (somente um cartão-resumo, sem suas notas privadas).</p>
+  {% endif %}
+  <form method="post" action="/share/create" class="row gap">
+    <label>Expira em (dias)
+      <input type="number" name="days" min="1" value="7" />
+    </label>
+    <button class="btn" type="submit">Gerar/Atualizar link</button>
+  </form>
+</section>
+
+{% endblock %}

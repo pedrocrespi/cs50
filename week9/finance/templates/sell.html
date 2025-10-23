@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block title %}Sell{% endblock %}
+{% block main %}
+<h1 class="h3 mb-4">Sell Shares</h1>
+<form action="/sell" method="post" class="row g-3">
+<div class="col-md-6">
+<label class="form-label" for="symbol">Symbol</label>
+<select class="form-select" id="symbol" name="symbol" required>
+<option value="" selected disabled>Choose...</option>
+{% for s in stocks %}
+<option value="{{ s.symbol }}">{{ s.symbol }} (You own: {{ s.shares }})</option>
+{% endfor %}
+</select>
+</div>
+<div class="col-md-6">
+<label class="form-label" for="shares">Shares</label>
+<input class="form-control" id="shares" name="shares" type="number" min="1" step="1" required>
+</div>
+<div class="col-12">
+<button class="btn btn-danger" type="submit">Sell</button>
+</div>
+</form>
+{% endblock %}

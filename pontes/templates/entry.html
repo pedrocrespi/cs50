@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="grid2">
+  <div class="card">
+    <h1>Entrada de {{ e.created_at }}</h1>
+    <p><strong>Humor:</strong> {{ e.mood }}/5</p>
+    <p><strong>Energia:</strong> {{ e.energy }}/5</p>
+    {% if e.tags %}<p><strong>Tags:</strong> {{ e.tags }}</p>{% endif %}
+    {% if e.note %}<p><strong>Nota:</strong> {{ e.note }}</p>{% endif %}
+  </div>
+  <div class="card center">
+    <img class="mandala-lg" src="/mandala/{{ e.id }}.svg" alt="Mandala do dia" />
+  </div>
+</section>
+{% endblock %}

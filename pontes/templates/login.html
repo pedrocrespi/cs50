@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card narrow">
+  <h1>Entrar</h1>
+  <form method="post" class="form stack">
+    <label>Usuário
+      <input name="username" autocomplete="username" required />
+    </label>
+    <label>Senha
+      <input type="password" name="password" autocomplete="current-password" required />
+    </label>
+    <button type="submit" class="btn">Entrar</button>
+    <p class="muted">Não tem conta? <a href="/register">Cadastre-se</a>.</p>
+  </form>
+</section>
+{% endblock %}

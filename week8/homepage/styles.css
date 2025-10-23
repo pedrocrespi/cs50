@@ -1,0 +1,114 @@
+/* --------- Paleta e tokens --------- */
+:root{
+  --bg: #0f1223;
+  --bg-soft: #171a2e;
+  --text: #e8eaf6;
+  --muted: #b8bed3;
+  --accent: #7aa2ff;
+  --accent-2: #9bffd0;
+  --radius: 14px;
+}
+
+/* --------- Base --------- */
+html, body{ height: 100%; }
+
+body{
+  color: var(--text);
+  background:
+    radial-gradient(900px 520px at 5% -10%, #1b2145 8%, transparent 60%) no-repeat,
+    radial-gradient(800px 500px at 110% 10%, #18203a 0%, transparent 60%) no-repeat,
+    var(--bg);
+  line-height: 1.6;
+  padding-top: 4.25rem; /* espaço para a navbar fixa */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Acessibilidade: pular para conteúdo */
+.skip-link{
+  position: absolute; left: -9999px;
+}
+.skip-link:focus-visible{
+  left: 1rem; top: 1rem; background: #000; color: #fff;
+  padding: .5rem .75rem; border-radius: 8px; z-index: 1000;
+}
+
+/* Reset/garantia: imagens nunca estouram layout */
+img{ max-width: 100%; height: auto; display: block; }
+
+/* Safari + Bootstrap: evita colunas “estouradas” */
+.row > *{ min-width: 0; }
+
+/* Navbar com leve blur */
+.bg-dark-blur{
+  background-color: rgba(20,22,38,.7) !important;
+  backdrop-filter: saturate(160%) blur(10px);
+}
+
+/* Tipografia utilitária no tema */
+.text-muted{ color: var(--muted) !important; }
+
+/* --------- Hero --------- */
+.hero-section{
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.hero-img{
+  max-width: 420px;
+  border-radius: var(--radius);
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+/* --------- Seções --------- */
+.section-border-top{
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+
+/* --------- Projetos (cards) --------- */
+.project-card{
+  background: linear-gradient(170deg, var(--bg-soft), rgba(0,0,0,.25));
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 0 rgba(255,255,255,.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .14s ease, box-shadow .14s ease, border-color .14s ease;
+}
+.project-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  border-color: rgba(122,162,255,.35);
+}
+.project-card .card-img-top{
+  width: 100%;
+  aspect-ratio: 3 / 2;   /* mantém 3:2 em qualquer tela */
+  object-fit: cover;     /* recorte elegante */
+  display: block;
+}
+.project-card .card-footer{
+  margin-top: auto; /* footer vai para o fim do card */
+}
+
+/* Badges com borda sutil no tema escuro */
+.badge.border{ border-color: rgba(255,255,255,.18) !important; }
+
+/* --------- Botões --------- */
+.btn-accent{
+  --bs-btn-color: #081220;
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: rgba(255,255,255,.25);
+  --bs-btn-hover-bg: color-mix(in oklab, var(--accent), black 12%);
+  --bs-btn-hover-border-color: rgba(255,255,255,.35);
+  --bs-btn-focus-shadow-rgb: 122,162,255;
+  font-weight: 700;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.35);
+}
+
+/* --------- Preferência do usuário --------- */
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; }
+}
+
+

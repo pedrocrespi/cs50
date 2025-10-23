@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Trivia</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 2rem; }
+    .header h1 { margin: 0 0 1rem; }
+    .container { max-width: 700px; }
+    .section { margin-bottom: 2rem; }
+    .choices button { margin-right: .5rem; margin-bottom: .5rem; }
+    .ok { color: green; }
+    .bad { color: red; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Trivia!</h1>
+  </div>
+
+  <div class="container">
+    <div class="section">
+      <h2>Part 1: Multiple Choice</h2>
+      <!-- TODO: Add multiple choice question here -->
+      <h3>What is the capital of Brazil?</h3>
+      <p id="correctCapital"></p>
+
+      <!-- Use data-correct para não depender de texto/acento -->
+      <div class="choices">
+        <button data-correct="true">Brasília</button>
+        <button>Rio de Janeiro</button>
+        <button>São Paulo</button>
+        <button>Salvador</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Part 2: Free Response</h2>
+      <!-- TODO: Add free response question here -->
+      <h3>2 + 2 = ?</h3>
+      <input id="free" autocomplete="off" />
+      <button id="checkFree">Check</button>
+      <p id="freeMsg"></p>
+    </div>
+  </div>
+
+  <script>
+    // Part 1 — múltipla escolha
+    const msg1 = document.getElementById('correctCapital');
+    document.querySelectorAll('.choices button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ok = btn.dataset.correct === 'true';
+        msg1.textContent = ok ? 'Correct!' : 'Incorrect';
+        msg1.className = ok ? 'ok' : 'bad';
+      });
+    });
+
+    // Part 2 — resposta livre
+    document.getElementById('checkFree').addEventListener('click', () => {
+      const v = document.getElementById('free').value.trim().toLowerCase();
+      const msg = document.getElementById('freeMsg');
+      const ok = (v === '4' || v === 'four');
+      msg.textContent = ok ? 'Correct!' : 'Incorrect';
+      msg.className = ok ? 'ok' : 'bad';
+    });
+  </script>
+</body>
+</html>
